@@ -9,7 +9,7 @@ val releaseKeystore: String? = System.getenv("YOINKS_KEYSTORE")?.takeIf { it.isN
 
 android {
     namespace = "app.yoinks"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "app.yoinks"
