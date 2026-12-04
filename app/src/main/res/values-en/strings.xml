@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_more">More options</string>
+    <string name="menu_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="menu_update">Update yt-dlp</string>
+    <string name="menu_update_version">Version %1$s</string>
+    <string name="menu_update_version_unknown">Unknown version</string>
+    <string name="menu_about">About</string>
+    <string name="about_text">Download video and audio from YouTube, X, Instagram, Threads, TikTok and 1800+ more sites.\n\nPowered by yt-dlp and FFmpeg.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="close">Close</string>
+
+    <string name="home_hint">Paste a link</string>
+    <string name="home_clear">Clear</string>
+    <string name="home_download">Download</string>
+    <string name="home_paste">Paste from clipboard</string>
+    <string name="home_share_help">You can also share a link from any app</string>
+    <string name="home_recent">Recent</string>
+    <string name="home_recent_delete">Remove from history</string>
+
+    <string name="analyzing_preparing">Getting ready…</string>
+    <string name="analyzing_updating">Updating yt-dlp…</string>
+    <string name="analyzing_fetching">Fetching video info…</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="choose_video">Video</string>
+    <string name="choose_audio">Audio</string>
+    <string name="choice_best">Best available quality</string>
+    <string name="choice_audio">Audio only</string>
+    <string name="choice_size">~%1$s</string>
+
+    <string name="dl_starting">Starting…</string>
+    <string name="dl_refreshing">The link expired, getting a new one…</string>
+    <string name="dl_downloading">Downloading…</string>
+    <string name="dl_processing">Processing…</string>
+    <string name="dl_saving">Saving to Downloads…</string>
+    <string name="dl_part">Part %1$d of %2$d</string>
+    <string name="dl_eta">%1$s left</string>
+    <string name="dl_percent">%1$d%%</string>
+
+    <string name="done_title">Download complete</string>
+    <string name="done_location">Saved to Downloads/yoinks</string>
+    <string name="done_open">Open</string>
+    <string name="done_share">Share</string>
+    <string name="done_another">Download another</string>
+
+    <string name="error_title">Couldn\'t finish</string>
+    <string name="error_generic">Something unexpected went wrong.</string>
+    <string name="retry">Retry</string>
+    <string name="back">Back</string>
+
+    <string name="msg_no_link">No link found in what you shared</string>
+    <string name="msg_busy">Finish or cancel the current download first</string>
+    <string name="msg_updating">Updating yt-dlp…</string>
+    <string name="msg_updated">yt-dlp updated (%1$s)</string>
+    <string name="msg_up_to_date">yt-dlp is up to date (%1$s)</string>
+    <string name="msg_update_failed">Couldn\'t update yt-dlp</string>
+    <string name="msg_no_app">No app can open this file</string>
+    <string name="msg_storage_denied">Storage permission is needed to save to Downloads</string>
+
+    <string name="notif_channel_progress">Active downloads</string>
+    <string name="notif_channel_result">Finished downloads</string>
+    <string name="notif_done">Download complete</string>
+    <string name="notif_error">Download failed</string>
+</resources>
