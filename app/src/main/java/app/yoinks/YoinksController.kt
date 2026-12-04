@@ -51,9 +51,13 @@ class YoinksController(
 
     fun warmUp() {
         scope.launch {
-            runCatching {
+            try {
                 engine.ensureInitialized()
                 engine.updateIfDue()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Retried on the next analysis.
             }
         }
     }
@@ -238,7 +242,7 @@ class YoinksController(
     }
 
     private fun deletePaths(parser: DownloadOutputParser) {
-        parser.cleanupPaths().forEach { runCatching { File(it).delete() } }
+        parser.cleanupPaths().forEach { File(it).delete() }
     }
 
     private fun findOutput(workDir: File): File? =

@@ -61,7 +61,10 @@ object Saver {
                 ?: file.name
             return SavedFile(uri, name, mime)
         } catch (t: Throwable) {
-            runCatching { resolver.delete(uri, null, null) }
+            try {
+                resolver.delete(uri, null, null)
+            } catch (_: Exception) {
+            }
             throw t
         }
     }

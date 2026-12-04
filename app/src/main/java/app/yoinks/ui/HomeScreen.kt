@@ -3,7 +3,6 @@ package app.yoinks.ui
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -192,7 +191,7 @@ private fun RecentItem(url: String, onClick: () -> Unit, onRemove: () -> Unit, m
         },
     ) {
         ListItem(
-            headlineContent = { Text(platformLabel(platform, url), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            onClick = onClick,
             supportingContent = {
                 Text(
                     text = url.removePrefix("https://").removePrefix("http://").removePrefix("www."),
@@ -201,12 +200,12 @@ private fun RecentItem(url: String, onClick: () -> Unit, onRemove: () -> Unit, m
                 )
             },
             leadingContent = { PlatformAvatar(platform) },
-            modifier = Modifier
-                .clickable(onClick = onClick)
-                .semantics {
-                    customActions = listOf(CustomAccessibilityAction(deleteLabel) { onRemove(); true })
-                },
-        )
+            modifier = Modifier.semantics {
+                customActions = listOf(CustomAccessibilityAction(deleteLabel) { onRemove(); true })
+            },
+        ) {
+            Text(platformLabel(platform, url), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 

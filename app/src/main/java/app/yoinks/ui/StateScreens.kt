@@ -1,7 +1,6 @@
 package app.yoinks.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -60,11 +59,12 @@ fun AnalyzingScreen(state: UiState.Analyzing, onCancel: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(ScreenPadding)) {
         Card(Modifier.fillMaxWidth()) {
             ListItem(
-                headlineContent = { Text(platformLabel(state.platform, state.url)) },
                 supportingContent = { Text(state.url, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 leadingContent = { PlatformAvatar(state.platform) },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-            )
+            ) {
+                Text(platformLabel(state.platform, state.url))
+            }
             Column(
                 modifier = Modifier.fillMaxWidth().padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -149,7 +149,7 @@ private fun SectionHeader(text: String) {
 @Composable
 private fun ChoiceItem(choice: DownloadChoice, onChoose: (DownloadChoice) -> Unit) {
     ListItem(
-        headlineContent = { Text(choiceTitle(choice)) },
+        onClick = { onChoose(choice) },
         supportingContent = { Text(choiceSubtitle(choice)) },
         leadingContent = {
             Icon(
@@ -157,8 +157,9 @@ private fun ChoiceItem(choice: DownloadChoice, onChoose: (DownloadChoice) -> Uni
                 contentDescription = null,
             )
         },
-        modifier = Modifier.clickable { onChoose(choice) },
-    )
+    ) {
+        Text(choiceTitle(choice))
+    }
 }
 
 @Composable
@@ -203,7 +204,7 @@ fun DownloadingScreen(state: UiState.Downloading, onCancel: () -> Unit) {
         }
 
         if (determinate) {
-            LinearProgressIndicator(progress = { fraction!! }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
         } else {
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }

@@ -142,7 +142,11 @@ class YtDlpEngine(private val context: Context, private val prefs: Prefs) {
     }
 
     fun cancel(processId: String) {
-        runCatching { ytdl.destroyProcessById(processId) }
+        try {
+            ytdl.destroyProcessById(processId)
+        } catch (_: Exception) {
+            // Already finished.
+        }
     }
 
     private fun cleanOrNull(err: String?) = yoinks.core.cleanYtDlpError(err)

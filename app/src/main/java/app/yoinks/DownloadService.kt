@@ -184,7 +184,12 @@ class DownloadService : Service() {
     @SuppressLint("MissingPermission")
     private fun notifySafely(id: Int, notification: Notification) {
         val nm = NotificationManagerCompat.from(this)
-        if (nm.areNotificationsEnabled()) runCatching { nm.notify(id, notification) }
+        if (!nm.areNotificationsEnabled()) return
+        try {
+            nm.notify(id, notification)
+        } catch (_: SecurityException) {
+            // Permission revoked between the check and the call.
+        }
     }
 
     private fun createChannels() {
