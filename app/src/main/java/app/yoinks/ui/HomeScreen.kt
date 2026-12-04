@@ -63,11 +63,11 @@ fun HomeScreen(
 
     // hasPrimaryClip()/description don't read the content, so no privacy toast is shown.
     LifecycleResumeEffect(clipboard) {
-        clipboardHasText = clipboard.hasText()
+        clipboardHasText = clipboard.hasTextClip()
         onPauseOrDispose { }
     }
     DisposableEffect(clipboard) {
-        val listener = ClipboardManager.OnPrimaryClipChangedListener { clipboardHasText = clipboard.hasText() }
+        val listener = ClipboardManager.OnPrimaryClipChangedListener { clipboardHasText = clipboard.hasTextClip() }
         clipboard?.addPrimaryClipChangedListener(listener)
         onDispose { clipboard?.removePrimaryClipChangedListener(listener) }
     }
@@ -210,7 +210,7 @@ private fun RecentItem(url: String, onClick: () -> Unit, onRemove: () -> Unit, m
     }
 }
 
-private fun ClipboardManager?.hasText(): Boolean {
+private fun ClipboardManager?.hasTextClip(): Boolean {
     if (this == null || !hasPrimaryClip()) return false
     val description = primaryClipDescription ?: return false
     return description.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) ||
